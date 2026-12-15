@@ -1,12 +1,45 @@
+import { Picture, Project, SitePageMeta, Video } from './types';
 
-import { Project, Video } from './types';
+import monsoonStreetImg from './src/assets/images/photo_monsoon_street_1797352857457.jpg';
+import mountainMistImg from './src/assets/images/photo_mountain_mist_1797352857359.jpg';
+import brutalistShadowsImg from './src/assets/images/photo_brutalist_shadows_1797352857665.jpg';
+import chaiEveningImg from './src/assets/images/photo_chai_evening_1797352858514.jpg';
+import deskNocturneImg from './src/assets/images/photo_desk_nocturne_1797352858673.jpg';
+import coastalHorizonImg from './src/assets/images/photo_coastal_horizon_1797352859834.jpg';
+
+export const SITE_PAGES: SitePageMeta[] = [
+  {
+    id: 'projects',
+    label: 'Code Projects',
+    navLabel: 'projects',
+    path: '/projects',
+    subtitle: 'Tokenizers, tensor engines, GPU libraries, and web tools built from scratch.',
+    indexNumber: '01',
+  },
+  {
+    id: 'blogs',
+    label: 'Essays & Blogs',
+    navLabel: 'blogs',
+    path: '/blog',
+    subtitle: 'Notes on systems programming, cinema, reading, and building things.',
+    indexNumber: '02',
+  },
+  {
+    id: 'pictures',
+    label: 'Clicked Pictures',
+    navLabel: 'pictures',
+    path: '/pictures',
+    subtitle: 'Quiet streets, mountain light, and passing frames captured on camera.',
+    indexNumber: '03',
+  },
+];
 
 export const sampleVideos: Video[] = [
   {
-    title: 'A message',
+    title: 'I BUILT A GPT',
     thumbnail: 'https://raw.githubusercontent.com/shivendrra/shivendrra/main/website/media/Thumbnail2.png',
     description: 'A video by Shivendra',
-    url: 'https://www.youtube.com/watch?v=WuULaBwaClc'
+    url: 'https://www.youtube.com/watch?v=PVpyN_2z5II'
   },
   {
     title: 'THE ARTIST',
@@ -46,8 +79,8 @@ export const fallbackProjects: Project[] = [
     name: "Synapse",
     description: "a music app that lets you stream music or any video available on youtube for free without ads",
     html_url: "https://github.com/shivendrra/synapse",
-    homepage: "",
-    languages: [{ name: "TypeScript", percentage: 96.9 }, { name: "HTML", percentage: 3.1 }],
+    homepage: "https://synapse-music.vercel.app/",
+    languages: [{ name: "Javascript", percentage: 70.5 }, { name: "CSS", percentage: 27.4 }, { name: "HTML", percentage: 2.1 }],
   },
   {
     name: "AxGrad",
@@ -61,51 +94,69 @@ export const fallbackProjects: Project[] = [
     description: "lightweight multi-dimensional array manipulation library powered by GPU",
     html_url: "https://github.com/delveopers/Axon",
     homepage: "https://pypi.org/project/axon-pypi/",
-    languages: [{ name: "Python", percentage: 100 }],
-  },
-  {
-    name: "Acapella",
-    description: "Letterboxd, but for Music",
-    html_url: "https://github.com/shivendrra/acapella",
-    homepage: "",
-    languages: [{ name: "TypeScript", percentage: 84.9 }, { name: "Python", percentage: 14.5 }, { name: "HTML", percentage: 0.6 }],
-  },
-  {
-    name: "Cattlesense",
-    description: "Centralized portal for livestock management for MRL & AMU Compliance",
-    html_url: "https://github.com/shivendrra/CattleSense",
-    homepage: "https://cattlesense.vercel.app/",
-    languages: [{ name: "TypeScript", percentage: 51.0 }, { name: "Python", percentage: 46.7 }, { name: "HTML", percentage: 2.3 }],
-  },
-  {
-    name: "Biosaic",
-    description: "KMer level tokenizer for DNA & Proteins sequences",
-    html_url: "https://github.com/delveopers/Biosaic",
-    homepage: "https://pypi.org/project/biosaic/",
-    languages: [{ name: "C++", percentage: 54.3 }, { name: "Python", percentage: 31.1 }, { name: "C", percentage: 12.1 }],
-  },
-  {
-    name: "Shredword-Trainer",
-    description: "BPE & Unigram Vocab Training library",
-    html_url: "https://github.com/shivendrra/shredword-trainer",
-    homepage: "https://pypi.org/project/shredword-trainer/",
-    languages: [{ name: "C++", percentage: 62.5 }, { name: "Python", percentage: 21.9 }, { name: "C", percentage: 14.5 }],
-  },
-  {
-    name: "Percival",
-    description: "Multimodal Visual Intelligence and Spatiotemporal Tracking System",
-    html_url: "https://github.com/delveopers/Percival",
-    homepage: "https://github.com/delveopers/Percival/blob/main/README.md",
-    languages: [{ name: "Python", percentage: 98.6 }, { name: "Powershell", percentage: 1.4 }],
-  },
-
+    languages: [{ name: "C++", percentage: 51.1 }, { name: "Python", percentage: 23.7 }, { name: "Cuda", percentage: 17 }, { name: "C", percentage: 8 }],
+  }
 ];
 
-
-export const SITE_PAGES = [
-  { name: 'Home', path: '/' },
-  { name: 'Projects', path: '/projects' },
-  { name: 'Videos', path: '/videos' },
-  { name: 'About', path: '/about' },
-  { name: 'Contact', path: '/contact' },
+export const samplePictures: Picture[] = [
+  {
+    id: 'monsoon-dusk',
+    title: 'After the Downpour',
+    imageUrl: monsoonStreetImg,
+    caption: 'Sodium lamps reflecting across wet asphalt ten minutes after the evening rain cleared.',
+    location: 'Kolkata',
+    date: '2026-08-14',
+    camera: '35mm · f/2.0 · 1/125s · ISO 800',
+    category: 'Street',
+  },
+  {
+    id: 'pine-ridge-dawn',
+    title: 'First Light Over the Valley',
+    imageUrl: mountainMistImg,
+    caption: 'Low cloud banks drifting through the pine ridges before the town woke up.',
+    location: 'Uttarakhand',
+    date: '2026-05-03',
+    camera: '50mm · f/5.6 · 1/500s · ISO 200',
+    category: 'Landscape',
+  },
+  {
+    id: 'afternoon-geometry',
+    title: 'Afternoon Geometry',
+    imageUrl: brutalistShadowsImg,
+    caption: 'Window mullions casting long quiet lines across raw concrete steps.',
+    location: 'Chandigarh',
+    date: '2026-03-21',
+    camera: '40mm · f/4.0 · 1/640s · ISO 100',
+    category: 'Architecture',
+  },
+  {
+    id: 'platform-four-chai',
+    title: 'Platform No. 4',
+    imageUrl: chaiEveningImg,
+    caption: 'Waiting for the late evening passenger train with a warm glass of cutting chai.',
+    location: 'Varanasi Junction',
+    date: '2026-01-18',
+    camera: '50mm · f/1.8 · 1/100s · ISO 1250',
+    category: 'Still Life',
+  },
+  {
+    id: 'midnight-desk',
+    title: 'Two A.M. Notes',
+    imageUrl: deskNocturneImg,
+    caption: 'Drafting tokenizer notes and camera rolls under a brass desk lamp.',
+    location: 'Studio Desk',
+    date: '2026-09-09',
+    camera: '28mm · f/2.8 · 1/60s · ISO 1600',
+    category: 'Still Life',
+  },
+  {
+    id: 'blue-hour-tide',
+    title: 'Receding Tide',
+    imageUrl: coastalHorizonImg,
+    caption: 'Salt flat reflections at blue hour when the coastline goes completely still.',
+    location: 'Gokarna',
+    date: '2026-02-11',
+    camera: '50mm · f/4.0 · 1/250s · ISO 400',
+    category: 'Landscape',
+  },
 ];
