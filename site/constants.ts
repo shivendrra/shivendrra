@@ -100,3 +100,12 @@ export const fallbackProjects: Project[] = [
   },
 
 ];
+
+
+export const SITE_PAGES = [
+  { name: 'Home', path: '/' },
+  { name: 'Projects', path: '/projects' },
+  { name: 'Videos', path: '/videos' },
+  { name: 'About', path: '/about' },
+  { name: 'Contact', path: '/contact' },
+];

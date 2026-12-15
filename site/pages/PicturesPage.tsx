@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { samplePictures } from '../constants';
 import { Picture } from '../types';
 
 // Automatically bundle all curated local images from /media/images (project root)
@@ -36,7 +35,7 @@ const buildLocalPictures = (): Picture[] => {
 const PicturesPage: React.FC = () => {
   const pictures = useMemo(() => {
     const localPictures = buildLocalPictures();
-    return localPictures.length > 0 ? localPictures : samplePictures;
+    return localPictures;
   }, []);
 
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
