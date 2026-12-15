@@ -1,5 +1,3 @@
-
-// Fix: Use named import for firebase/firestore to resolve module errors.
 import { Timestamp } from 'firebase/firestore';
 
 export interface Video {
@@ -21,7 +19,27 @@ export interface Blog {
   id: string;
   title: string;
   date: string | Timestamp;
-  imageUrl: string;
+  imageUrl?: string;
   content: string;
   category?: string;
+}
+
+export interface Picture {
+  id: string;
+  title: string;
+  imageUrl: string;
+  caption?: string;
+  location?: string;
+  date?: string | Timestamp;
+  camera?: string;
+  category?: string;
+}
+
+export interface SitePageMeta {
+  id: string;
+  label: string;
+  navLabel: string;
+  path: string;
+  subtitle: string;
+  indexNumber: string;
 }

@@ -1,6 +1,4 @@
-
-import React, { useEffect } from 'react';
-// Fix: Use named import for firebase/firestore to resolve module errors.
+import React, { useEffect, useState } from 'react';
 import { Timestamp } from 'firebase/firestore';
 import { Blog } from '../types';
 
@@ -10,6 +8,12 @@ interface BlogModalProps {
 }
 
 const BlogModal: React.FC<BlogModalProps> = ({ blog, onClose }) => {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [blog.id]);
+
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     const handleEsc = (event: KeyboardEvent) => {
@@ -30,41 +34,48 @@ const BlogModal: React.FC<BlogModalProps> = ({ blog, onClose }) => {
     ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
     : 'Date not available';
 
+  const hasCover = Boolean(blog.imageUrl && blog.imageUrl.trim().length > 0 && !imageFailed);
+
   return (
-    <div 
+    <div
       className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[2000] flex items-center justify-center p-4"
       onClick={onClose}
     >
-      <div 
+      <div
         className="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 md:p-12 relative shadow-2xl animate-fade-in"
         onClick={(e) => e.stopPropagation()}
       >
-        <button 
-          onClick={onClose} 
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close modal"
           className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-zinc-800 hover:text-primary hover:rotate-90 transition-all duration-300"
         >
           <span className="material-symbols-outlined text-3xl">close</span>
         </button>
         <div className="pb-6 mb-8 border-b border-gray-200">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal italic text-zinc-800 mb-2">{blog.title}</h2>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal italic text-zinc-800 mb-2">
+            {blog.title}
+          </h2>
           <p className="text-lg italic text-zinc-500">{formattedDate}</p>
         </div>
 
-        {blog.imageUrl && (
+        {hasCover && (
           <div className="mb-8">
-            <img 
-              src={blog.imageUrl} 
-              alt={blog.title} 
-              className="w-full h-auto max-h-[400px] object-cover rounded-lg shadow-sm"
+            <img
+              src={blog.imageUrl}
+              alt={blog.title}
+              referrerPolicy="no-referrer"
+              onError={() => setImageFailed(true)}
+              className="w-full h-auto max-h-[400px] object-cover shadow-sm"
             />
           </div>
         )}
 
-        <div 
+        <div
           className="prose prose-lg max-w-none text-xl text-zinc-600 leading-relaxed space-y-6 font-instrument-sans"
           dangerouslySetInnerHTML={{ __html: blog.content }}
-        >
-        </div>
+        />
       </div>
     </div>
   );
