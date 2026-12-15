@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { fallbackProjects } from '../constants';
 import { Project } from '../types';
@@ -35,6 +36,7 @@ const ActionIconButton: React.FC<ActionIconButtonProps> = ({ href, label, bgClas
         }`}
       >
         <span>{label}</span>
+        {/* Downward pointing tooltip indicator */}
         <span className="absolute top-full left-1/2 -translate-x-1/2 -mt-0.5 border-4 border-transparent border-t-zinc-900" />
       </div>
     </div>
@@ -66,6 +68,7 @@ const ProjectListItem: React.FC<{ project: Project; isLast: boolean }> = ({ proj
 
         {/* Right-hand corner: Two circular action icons of alternate colors with hover tooltips */}
         <div className="flex items-center gap-3 shrink-0 self-start sm:self-center pt-1 sm:pt-0">
+          {/* GitHub Icon (Alternate Color 1: Dark Charcoal / Zinc) */}
           <ActionIconButton
             href={project.html_url}
             label="GitHub"
@@ -85,6 +88,7 @@ const ProjectListItem: React.FC<{ project: Project; isLast: boolean }> = ({ proj
             </svg>
           </ActionIconButton>
 
+          {/* Checkout Icon (Alternate Color 2: Warm Orange / Terracotta) */}
           {project.homepage && (
             <ActionIconButton
               href={project.homepage}
@@ -111,23 +115,20 @@ const ProjectListItem: React.FC<{ project: Project; isLast: boolean }> = ({ proj
         </div>
       </div>
 
+      {/* Horizontal divider between list entries */}
       {!isLast && <hr className="border-t border-zinc-200 mt-7 sm:mt-8" />}
     </li>
   );
 };
 
-interface ProjectsProps {
-  projects?: Project[];
-}
-
-const Projects: React.FC<ProjectsProps> = ({ projects = fallbackProjects }) => {
+const Projects: React.FC = () => {
   return (
     <ul className="list-none p-0 m-0 w-full" style={{ listStyleType: 'none' }}>
-      {projects.map((project, index) => (
+      {fallbackProjects.map((project, index) => (
         <ProjectListItem
           key={project.name || index}
           project={project}
-          isLast={index === projects.length - 1}
+          isLast={index === fallbackProjects.length - 1}
         />
       ))}
     </ul>
@@ -135,3 +136,4 @@ const Projects: React.FC<ProjectsProps> = ({ projects = fallbackProjects }) => {
 };
 
 export default Projects;
+
